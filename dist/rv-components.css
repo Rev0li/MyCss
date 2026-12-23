@@ -1,11 +1,11 @@
 /**
- * MyCss — rv-components v1.5.0 : composants Rev0.
+ * MyCss — rv-components v1.6.0 : composants Rev0.
  * Réglés et validés sur la Home du portfolio (PC, tablette, mobile), puis extraits ici.
  * Uniquement des tokens --rv-* ; uniquement des classes .rv-* (aucun style d'élément nu,
  * voir rv-base.css pour ça).
  *
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.5.0/dist/rv-tokens.css');
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.5.0/dist/rv-components.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.6.0/dist/rv-tokens.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.6.0/dist/rv-components.css');
  *
  * Mode sobre (data-mode="sobre") : les composants s'adaptent seuls — pas de police pixel,
  * bouton gel → bouton plein, fenêtres sans ombre dure ni trame (voir la fin du fichier).
@@ -265,6 +265,19 @@ button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--
 .rv-seg > :hover { background: color-mix(in oklab, var(--rv-turq) 18%, transparent); }
 .rv-seg > :is([aria-current='page'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) { background: var(--rv-ink); color: var(--rv-bg); }
 .rv-nav .rv-seg > * { min-height: 32px; padding: 0 16px; font-size: 14px; }
+
+/* ── Pied de page ── une rangée de liens, rien d'autre ; passe à la ligne sur petit écran */
+.rv-footer {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px;
+  padding: 24px var(--rv-gutter);
+  border-top: var(--rv-line-w) solid var(--rv-line);
+}
+.rv-footer a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 14px; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px;
+}
+.rv-footer a:is(:hover, :active) { color: var(--rv-turq-ink); text-decoration-thickness: 2px; }
 
 /* ── Menu déroulant ── posé dans un parent en position: relative (.rv-nav-end) ; liens ou boutons.
    La page l'ouvre et le ferme avec l'attribut hidden. */
