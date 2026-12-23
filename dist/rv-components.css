@@ -1,17 +1,17 @@
 /**
- * MyCss — rv-components v1.4.0 : composants Rev0.
+ * MyCss — rv-components v1.5.0 : composants Rev0.
  * Réglés et validés sur la Home du portfolio (PC, tablette, mobile), puis extraits ici.
  * Uniquement des tokens --rv-* ; uniquement des classes .rv-* (aucun style d'élément nu,
  * voir rv-base.css pour ça).
  *
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-tokens.css');
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-components.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.5.0/dist/rv-tokens.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.5.0/dist/rv-components.css');
  *
  * Mode sobre (data-mode="sobre") : les composants s'adaptent seuls — pas de police pixel,
  * bouton gel → bouton plein, fenêtres sans ombre dure ni trame (voir la fin du fichier).
  *
  * Sommaire : typo utilitaire · sections · fenêtre rétro · pilules · liens · pastille
- *            · question de bas de section · barre du haut · sélecteur · menu · champ
+ *            · question de bas de section · barre du haut · sélecteur · menu · champ · message
  *            · touches · icône · sticker
  *            · mouvement réduit · petits écrans · sobre
  */
@@ -115,9 +115,10 @@
 }
 
 /* ── Pilules (boutons et liens-boutons) ──
-   .rv-pill · .big · .solid · .gel (un seul par écran : l'action principale) */
+   .rv-pill · .solid · .gel (un seul par écran : l'action principale) · .danger (action risquée)
+   Tailles : .sm · .big · .block (toute la largeur) */
 .rv-pill {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: var(--rv-control-h); padding: 0 22px;
   border: var(--rv-line-w) solid var(--rv-ink);
   border-radius: var(--rv-radius-control);
@@ -129,6 +130,10 @@
 .rv-pill:hover { transform: translateY(-1px); background: color-mix(in oklab, var(--rv-turq) 14%, transparent); }
 .rv-pill:active { transform: none; background: var(--rv-ink); color: var(--rv-bg); }
 .rv-pill.big { min-height: 56px; padding: 0 26px; font-size: 16px; }
+.rv-pill.sm { min-height: 36px; padding: 0 14px; gap: 8px; font-size: 14px; }
+.rv-pill.block { display: flex; box-sizing: border-box; width: 100%; }
+.rv-pill.danger { background: var(--rv-danger); border-color: var(--rv-danger); color: var(--rv-on-accent); }
+.rv-pill.danger:hover { background: color-mix(in oklab, var(--rv-danger) 86%, var(--rv-ink)); }
 .rv-pill.solid { background: var(--rv-ink); color: var(--rv-bg); }
 .rv-pill.solid:hover { background: var(--rv-turq); border-color: var(--rv-turq); color: var(--rv-on-accent); }
 .rv-pill.gel {
@@ -149,7 +154,7 @@
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, .18);
   color: var(--rv-on-accent);
 }
-.rv-pill:disabled, .rv-pill.gel:disabled {
+.rv-pill:disabled, .rv-pill:is(.gel, .solid, .danger):disabled {
   transform: none; cursor: progress;
   background: color-mix(in oklab, var(--rv-ink) 14%, var(--rv-surface));
   color: var(--rv-ink); border-color: color-mix(in oklab, var(--rv-ink) 40%, transparent); box-shadow: none;
@@ -227,7 +232,7 @@ button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--
   border-bottom: var(--rv-line-w) solid transparent;
   font-size: 14px; font-weight: 600; text-decoration: none;
 }
-.rv-nav-link:hover { border-bottom-color: currentColor; color: var(--rv-turq-ink); }
+.rv-nav-link:is(:hover, [aria-current='page']) { border-bottom-color: currentColor; color: var(--rv-turq-ink); }
 .rv-nav-cta {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 36px; padding: 0 16px; border-radius: var(--rv-radius-control);
@@ -242,7 +247,7 @@ button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--
 .rv-nav-end { position: relative; margin-left: auto; display: flex; align-items: center; gap: 8px; }
 
 /* ── Sélecteur : un choix parmi deux ou trois ──
-   Liens (aria-current="page") ou boutons (aria-pressed / aria-selected). */
+   Liens (aria-current="page") ou boutons (aria-pressed / aria-selected / aria-checked). */
 .rv-seg {
   display: inline-flex; padding: 3px;
   border: var(--rv-line-w) solid var(--rv-ink); border-radius: var(--rv-radius-control);
@@ -258,7 +263,7 @@ button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--
   text-decoration: none; cursor: pointer;
 }
 .rv-seg > :hover { background: color-mix(in oklab, var(--rv-turq) 18%, transparent); }
-.rv-seg > :is([aria-current='page'], [aria-pressed='true'], [aria-selected='true']) { background: var(--rv-ink); color: var(--rv-bg); }
+.rv-seg > :is([aria-current='page'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) { background: var(--rv-ink); color: var(--rv-bg); }
 .rv-nav .rv-seg > * { min-height: 32px; padding: 0 16px; font-size: 14px; }
 
 /* ── Menu déroulant ── posé dans un parent en position: relative (.rv-nav-end) ; liens ou boutons.
@@ -291,6 +296,16 @@ textarea.rv-field { min-height: 96px; padding: 12px 16px; resize: vertical; }
 .rv-field::placeholder { color: var(--rv-muted); opacity: 1; }
 .rv-field[aria-invalid='true'] { border-color: var(--rv-danger-ink); }
 .rv-field:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ── Message ── résultat d'une action : .ok · .error · .warning */
+.rv-msg {
+  margin: 0; padding: 10px 14px;
+  border: var(--rv-line-w) solid var(--rv-line-strong); border-radius: var(--rv-radius-sm);
+  background: var(--rv-panel); color: var(--rv-ink); font-size: 14px; line-height: 1.45;
+}
+.rv-msg.ok { background: var(--rv-success-soft); border-color: var(--rv-success); color: var(--rv-success-ink); }
+.rv-msg.error { background: var(--rv-danger-soft); border-color: var(--rv-danger); color: var(--rv-danger-ink); }
+.rv-msg.warning { background: var(--rv-warning-soft); border-color: var(--rv-warning); color: var(--rv-warning-ink); }
 
 /* ── Touche rétro : relief (bord foncé + ombre nette) = ça se touche ; enfoncée quand choisie ── */
 .rv-key {
@@ -343,6 +358,7 @@ textarea.rv-field { min-height: 96px; padding: 12px 16px; resize: vertical; }
 @media (max-width: 760px) {
   .rv-nav { gap: 6px; padding: 0 12px 0 var(--rv-gutter); }
   .rv-nav-link { min-height: 44px; }
+  .rv-pill.sm { min-height: 44px; }
   .rv-nav:has(.rv-seg) .rv-brand { display: none; } /* la place va au sélecteur */
   .rv-nav:has(.rv-seg) { padding: 0 12px; }
   .rv-nav .rv-seg > * { min-height: 40px; padding: 0 11px; }

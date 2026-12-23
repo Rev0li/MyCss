@@ -5,13 +5,13 @@ Design system de l'univers Rev0 : tokens (palette, typographie, formes, mouvemen
 ## Utilisation
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-tokens.css');
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-components.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.5.0/dist/rv-tokens.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.5.0/dist/rv-components.css');
 /* Optionnel : base de page (body, liens, focus), si la page n'a pas déjà la sienne */
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-base.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.5.0/dist/rv-base.css');
 ```
 
-Toujours pointer sur un **tag** (`@v1.4.0`), jamais sur `@main`.
+Toujours pointer sur un **tag** (`@v1.5.0`), jamais sur `@main`.
 
 Polices (Google Fonts ou Fontsource) : Schibsted Grotesk, Pixelify Sans, JetBrains Mono — lien complet en tête de `dist/rv-tokens.css`.
 
@@ -56,14 +56,14 @@ Le mode sobre suit le thème : `data-theme="dark"` sur la page (ou `prefers-colo
 
 Pour que ça marche partout, une application n'écrit que du **placement** : ses couleurs, formes et boutons viennent d'ici. Un composant qui manque s'ajoute dans MyCss.
 
-## Composants (v1.4)
+## Composants (v1.5)
 
 | Classe | Rôle | En sobre |
 |---|---|---|
 | `.rv-label` `.rv-mono` `.rv-px` `.rv-muted` `.rv-hair` `.rv-sr` | Typo utilitaire, filet, texte pour lecteur d'écran | `.rv-px` passe en police normale |
 | `.rv-sec` `.rv-h2` | Section avec gouttières, grand titre | titre 44 px (token) |
 | `.rv-win` + `-wrap` `-bar` `-title` `-ghost` `-tip`, `.rv-gels` `.rv-gel` | Fenêtre rétro ; barre déplaçable avec `data-drag` (JS de la page : `--x` / `--y`, `.rv-win-lifted`) | sans ombre dure ni trame, pastilles grises |
-| `.rv-pill` `.big` `.solid` `.gel` | Boutons et liens-boutons ; **un seul gel par écran** | gel → bouton plein turquoise |
+| `.rv-pill` `.solid` `.gel` `.danger` · `.sm` `.big` `.block` | Boutons et liens-boutons ; **un seul gel par écran** | gel → bouton plein turquoise |
 | `.rv-ulink` | Lien souligné | — |
 | `.rv-dot` | Pastille « en ligne » qui pulse | — |
 | `.rv-next` `.rv-next-q` `.rv-bob` | Question de bas de section qui mène à la suivante | — |
@@ -72,8 +72,9 @@ Pour que ça marche partout, une application n'écrit que du **placement** : ses
 | `.rv-seg` | Sélecteur à deux ou trois choix (`aria-current="page"`, `aria-pressed`, `aria-selected`) | bord fin, sans ombre |
 | `.rv-menu` | Menu déroulant, dans un parent `position: relative` ; `.danger` pour une action risquée | bord fin, ombre douce |
 | `.rv-field` | Champ de saisie, liste, zone de texte ; `aria-invalid="true"` = erreur | bord fin |
+| `.rv-msg` `.ok` `.error` `.warning` | Résultat d'une action | — |
 | `.rv-key` `.rv-hint` | Touche en relief (`aria-pressed` / `aria-selected` = enfoncée), consigne « touchez » | relief remplacé par un fond turquoise doux |
-| `.rv-ico` | Icône de `assets/icons`, couleur du texte : `<i class="rv-ico" style="--ico: url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/assets/icons/tools/docker.svg')"></i>`. **Adresse absolue obligatoire.** Taille : `--rv-ico-size` | — |
+| `.rv-ico` | Icône de `assets/icons`, couleur du texte : `<i class="rv-ico" style="--ico: url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.5.0/assets/icons/tools/docker.svg')"></i>`. **Adresse absolue obligatoire.** Taille : `--rv-ico-size` | — |
 | `.rv-sticker` | Sticker penché qui se redresse au survol (`<img>` ou `<svg>`), `--r` = angle ; 3 max par site | masqué |
 
 Petits écrans (≤ 760 px) : cibles de 44 px dans la barre, pas de déplacement des fenêtres au doigt. Les réglages de mise en page propres à une page (gouttières et tailles de titre en mobile, sections plein écran, stickers) restent dans la page.
@@ -91,6 +92,7 @@ Petits écrans (≤ 760 px) : cibles de 44 px dans la barre, pas de déplacement
 
 ## Versions
 
+- **v1.5.0** — boutons `.sm`, `.block`, `.danger`, message `.rv-msg`, page courante de `.rv-nav-link` (remontés de SongSurf et rev0auth).
 - **v1.4.0** — barre commune des applications (`.rv-brand`, `.rv-nav-end`, `.rv-seg`, `.rv-menu`), `.rv-field`, variantes (`rv-themes.css`), bouton gel qui suit la couleur du thème.
 - **v1.3.0** — stickers, icônes et favicon dans `assets/` (copiés du portfolio), composants `.rv-ico` et `.rv-sticker`.
 - **v1.2.0** — composants (`rv-components.css`), base optionnelle (`rv-base.css`), vitrine HTML. Retirés : l'ancienne vitrine Next.js et `dist/tokens.css` (obsolète, toujours servi par les anciens tags).
