@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Pixelify+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="dist/rv-tokens.css">
+<link rel="stylesheet" href="dist/rv-themes.css">
 <link rel="stylesheet" href="dist/rv-base.css">
 <link rel="stylesheet" href="dist/rv-components.css">
 <style>
@@ -50,6 +51,9 @@
   .keys { display: flex; gap: 8px; }
   .keys .rv-key { padding: 10px 14px; border-radius: var(--rv-radius-sm); font: inherit; font-weight: 600; }
 
+  .bar-demo { border: var(--rv-line-w) solid var(--rv-line); }
+  .bar-demo .rv-nav { position: relative; }
+
   .icons { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
   .icons li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--rv-radius-sm); font-family: var(--rv-font-mono); font-size: 12px; --rv-ico-size: 22px; }
   .icons li:hover { background: var(--rv-panel); }
@@ -62,7 +66,7 @@
 
   @media (max-width: 760px) {
     /* Mêmes réglages que la Home mobile du portfolio (restés côté page, pas dans dist/) */
-    :root, [data-mode] { --rv-gutter: 20px; --rv-text-h2: clamp(34px, 11.5vw, 44px); --rv-text-hero: clamp(40px, 14vw, 54px); }
+    :root, :root[data-mode], [data-mode] { --rv-gutter: 20px; --rv-text-h2: clamp(34px, 11.5vw, 44px); --rv-text-hero: clamp(40px, 14vw, 54px); }
     .rv-sec { padding-top: 48px; padding-bottom: 48px; }
     .demo-head { gap: 8px; }
     .demo-head .brand, .demo-head .links { display: none; }
@@ -95,12 +99,15 @@
       <button class="rv-key" data-mode-set="" aria-pressed="true">Rev0</button>
       <button class="rv-key" data-mode-set="sobre" aria-pressed="false">Sobre</button>
     </span>
+    <span class="seg" role="group" aria-label="Variante">
+      <button class="rv-key" data-skin-toggle aria-pressed="false" style="border-radius: var(--rv-radius-sm)">Ambre</button>
+    </span>
   </div>
 </header>
 
 <main id="top">
   <section class="rv-sec hero">
-    <span class="rv-label rv-muted"><span class="rv-dot"></span>&nbsp; v1.3.0 · tokens, composants, icônes</span>
+    <span class="rv-label rv-muted"><span class="rv-dot"></span>&nbsp; v1.4.0 · tokens, composants, icônes</span>
     <h1>MyCss</h1>
     <p>Les tokens et les composants de l'univers Rev0, en CSS pur. Réglés sur la Home du portfolio, puis extraits ici. Changez le thème et le mode en haut à droite.</p>
     <div class="row">
@@ -150,6 +157,36 @@
 
   <section class="rv-sec" id="composants">
     <h2 class="rv-h2">Composants</h2>
+    <div>
+      <p class="rv-label rv-muted card-title">Barre commune des applications · .rv-nav .rv-brand .rv-seg .rv-nav-end .rv-menu</p>
+      <div class="bar-demo" style="min-height: 230px">
+        <!-- Modèle à reprendre tel quel dans chaque application -->
+        <header class="rv-nav">
+          <a class="rv-brand" href="#composants">rev0li</a>
+          <nav class="rv-seg" aria-label="Applications">
+            <a href="#composants" aria-current="page">Mon espace</a>
+            <a href="#composants">SongSurf</a>
+          </nav>
+          <div class="rv-nav-end">
+            <button class="rv-icon-btn" type="button" aria-label="Changer de thème"><i class="rv-ico" data-moon aria-hidden="true"></i></button>
+            <button class="rv-avatar" type="button" aria-label="Mon compte" aria-expanded="true" data-menu>R</button>
+            <div class="rv-menu">
+              <a href="#composants">Mon compte</a>
+              <a href="#composants">Console</a>
+              <button class="danger" type="button">Déconnexion</button>
+            </div>
+          </div>
+        </header>
+      </div>
+    </div>
+    <div>
+      <p class="rv-label rv-muted card-title">.rv-field · :disabled · aria-invalid</p>
+      <div class="cols" style="gap: 16px">
+        <input class="rv-field" aria-label="Exemple" placeholder="Titre, album ou playlist">
+        <input class="rv-field" aria-label="Exemple en erreur" aria-invalid="true" value="Lien inconnu">
+        <input class="rv-field" aria-label="Exemple désactivé" disabled value="Désactivé">
+      </div>
+    </div>
     <div class="cols">
       <div>
         <p class="rv-label rv-muted card-title">.rv-win · fenêtre rétro (barre déplaçable)</p>
@@ -256,10 +293,10 @@
   <section class="rv-sec" id="utiliser">
     <h2 class="rv-h2">L'utiliser</h2>
     <pre>/* Toujours un tag, jamais @main */
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.3.0/dist/rv-tokens.css');
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.3.0/dist/rv-components.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-tokens.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-components.css');
 /* Optionnel, si la page n'a pas déjà sa base (body, liens, focus) */
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.3.0/dist/rv-base.css');</pre>
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-base.css');</pre>
   </section>
 </main>
 
@@ -274,6 +311,19 @@
   }
   document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => pick('data-theme', b.dataset.themeSet, b)));
   document.querySelectorAll('[data-mode-set]').forEach(b => b.addEventListener('click', () => pick('data-mode', b.dataset.modeSet, b)));
+
+  document.querySelector('[data-skin-toggle]').addEventListener('click', e => {
+    const on = !root.dataset.skin;
+    if (on) root.dataset.skin = 'ambre'; else delete root.dataset.skin;
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    paintSwatches();
+  });
+  document.querySelector('[data-moon]').style.setProperty('--ico', `url('${new URL('assets/icons/ui/moon.svg', location.href)}')`);
+  document.querySelector('[data-menu]').addEventListener('click', e => {
+    const menu = e.currentTarget.nextElementSibling;
+    menu.hidden = !menu.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!menu.hidden));
+  });
 
   const tokens = ['bg', 'surface', 'panel', 'ink', 'muted', 'turq', 'rose', 'ocre', 'violet', 'success', 'danger', 'warning', 'band'];
   const grid = document.querySelector('[data-swatches]');
