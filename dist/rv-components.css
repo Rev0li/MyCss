@@ -1,11 +1,11 @@
 /**
- * MyCss — rv-components v1.6.0 : composants Rev0.
+ * MyCss — rv-components v1.7.0 : composants Rev0.
  * Réglés et validés sur la Home du portfolio (PC, tablette, mobile), puis extraits ici.
  * Uniquement des tokens --rv-* ; uniquement des classes .rv-* (aucun style d'élément nu,
  * voir rv-base.css pour ça).
  *
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.6.0/dist/rv-tokens.css');
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.6.0/dist/rv-components.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-tokens.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-components.css');
  *
  * Mode sobre (data-mode="sobre") : les composants s'adaptent seuls — pas de police pixel,
  * bouton gel → bouton plein, fenêtres sans ombre dure ni trame (voir la fin du fichier).
@@ -266,18 +266,42 @@ button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--
 .rv-seg > :is([aria-current='page'], [aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) { background: var(--rv-ink); color: var(--rv-bg); }
 .rv-nav .rv-seg > * { min-height: 32px; padding: 0 16px; font-size: 14px; }
 
-/* ── Pied de page ── une rangée de liens, rien d'autre ; passe à la ligne sur petit écran */
+/* ── Pied de page ── une rangée de liens (texte ou .rv-app) ; passe à la ligne sur petit écran */
 .rv-footer {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px;
   padding: 24px var(--rv-gutter);
   border-top: var(--rv-line-w) solid var(--rv-line);
 }
-.rv-footer a {
+.rv-footer a:not(.rv-app) {
   display: inline-flex; align-items: center; min-height: 44px;
   font-size: 14px; font-weight: 600;
   text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px;
 }
-.rv-footer a:is(:hover, :active) { color: var(--rv-turq-ink); text-decoration-thickness: 2px; }
+.rv-footer a:not(.rv-app):is(:hover, :active) { color: var(--rv-turq-ink); text-decoration-thickness: 2px; }
+
+/* ── Icône de bureau : une tuile colorée et son titre ──
+   <a class="rv-app" href="…" style="--c: #0A66C2"><span class="rv-app-tile"><i class="rv-ico" style="--ico: url('…')"></i></span>LinkedIn</a>
+   --c = fond de la tuile (couleur ou dégradé) ; une <img> peut remplacer l'icône.
+   Posées un peu de travers, elles se redressent et sautent au survol, s'enfoncent au clic. */
+.rv-app {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+  min-width: 76px; padding: 8px 4px;
+  font-family: var(--rv-font-pixel); font-size: 15px; text-decoration: none;
+  font-variant-ligatures: none; /* Pixelify : « fi » collé devient illisible (Jellyfin) */
+}
+.rv-app-tile {
+  display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden;
+  border: var(--rv-line-w) solid var(--rv-ink); border-radius: var(--rv-radius-lg);
+  background: var(--c, var(--rv-turq)); color: #fff; --rv-ico-size: 28px;
+  box-shadow: 3px 3px 0 var(--rv-hard);
+  transform: rotate(var(--r, -4deg));
+  transition: transform var(--rv-dur) var(--rv-ease), box-shadow var(--rv-dur) var(--rv-ease);
+}
+.rv-app:nth-child(even) { --r: 4deg; }
+.rv-app-tile img { width: 100%; height: 100%; object-fit: cover; }
+.rv-app:hover { color: var(--rv-turq-ink); }
+.rv-app:hover .rv-app-tile { transform: translateY(-6px) rotate(0deg) scale(1.06); box-shadow: 5px 8px 0 var(--rv-hard); }
+.rv-app:active .rv-app-tile { transform: translate(3px, 3px); box-shadow: none; }
 
 /* ── Menu déroulant ── posé dans un parent en position: relative (.rv-nav-end) ; liens ou boutons.
    La page l'ouvre et le ferme avec l'attribut hidden. */
@@ -362,7 +386,7 @@ textarea.rv-field { min-height: 96px; padding: 12px 16px; resize: vertical; }
 
 /* ── Mouvement réduit ── */
 @media (prefers-reduced-motion: reduce) {
-  .rv-win, .rv-win-lifted, .rv-win-tip, .rv-key, .rv-sticker { transition: none; }
+  .rv-win, .rv-win-lifted, .rv-win-tip, .rv-key, .rv-sticker, .rv-app-tile { transition: none; }
   .rv-dot, .rv-bob { animation: none; }
   .rv-pill:hover { transform: none; }
 }
@@ -372,6 +396,8 @@ textarea.rv-field { min-height: 96px; padding: 12px 16px; resize: vertical; }
   .rv-nav { gap: 6px; padding: 0 12px 0 var(--rv-gutter); }
   .rv-nav-link { min-height: 44px; }
   .rv-pill.sm { min-height: 44px; }
+  .rv-footer:has(.rv-app) { gap: 12px; padding-inline: 12px; }
+  .rv-footer .rv-app { width: 96px; }
   .rv-nav:has(.rv-seg) .rv-brand { display: none; } /* la place va au sélecteur */
   .rv-nav:has(.rv-seg) { padding: 0 12px; }
   .rv-nav .rv-seg > * { min-height: 40px; padding: 0 11px; }
@@ -387,6 +413,8 @@ textarea.rv-field { min-height: 96px; padding: 12px 16px; resize: vertical; }
 /* ── Mode sobre : cas d'étude et applis (rev0auth…) ──
    Un seul accent, pas de police pixel, pas de bouton gel, pas d'ombre dure. */
 [data-mode="sobre"] .rv-sticker { display: none; }
+[data-mode="sobre"] .rv-app { font-family: var(--rv-font-sans); font-size: 13px; font-weight: 600; --r: 0deg; }
+[data-mode="sobre"] :is(.rv-app, .rv-app:is(:hover, :active)) .rv-app-tile { border-color: var(--rv-line-strong); box-shadow: none; }
 [data-mode="sobre"] :is(.rv-px, .rv-win-title span) { font-family: var(--rv-font-sans); font-weight: 600; }
 [data-mode="sobre"] .rv-win {
   border-color: var(--rv-line-strong);

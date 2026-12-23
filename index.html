@@ -107,7 +107,7 @@
 
 <main id="top">
   <section class="rv-sec hero">
-    <span class="rv-label rv-muted"><span class="rv-dot"></span>&nbsp; v1.6.0 · tokens, composants, icônes</span>
+    <span class="rv-label rv-muted"><span class="rv-dot"></span>&nbsp; v1.7.0 · tokens, composants, icônes</span>
     <h1>MyCss</h1>
     <p>Les tokens et les composants de l'univers Rev0, en CSS pur. Réglés sur la Home du portfolio, puis extraits ici. Changez le thème et le mode en haut à droite.</p>
     <div class="row">
@@ -184,6 +184,8 @@
       <footer class="rv-footer">
         <a href="#composants">Portfolio</a><a href="#composants">GitHub</a><a href="#composants">LinkedIn</a>
       </footer>
+      <p class="rv-label rv-muted card-title" style="margin-top: 28px">.rv-app dans .rv-footer</p>
+      <footer class="rv-footer" data-apps></footer>
     </div>
     <div>
       <p class="rv-label rv-muted card-title">.rv-field · :disabled · aria-invalid · .rv-msg</p>
@@ -304,10 +306,10 @@
   <section class="rv-sec" id="utiliser">
     <h2 class="rv-h2">L'utiliser</h2>
     <pre>/* Toujours un tag, jamais @main */
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.6.0/dist/rv-tokens.css');
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.6.0/dist/rv-components.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-tokens.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-components.css');
 /* Optionnel, si la page n'a pas déjà sa base (body, liens, focus) */
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.6.0/dist/rv-base.css');</pre>
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-base.css');</pre>
   </section>
 </main>
 
@@ -359,6 +361,12 @@
     document.querySelector(`[data-icons="${dir}"]`).innerHTML = list.map(([n, c]) =>
       `<li style="${c ? '--c: ' + c : ''}"><i class="rv-ico" style="--ico: url('${new URL(`assets/icons/${dir}/${n}.svg`, location.href)}')" aria-hidden="true"></i>${n}</li>`).join('');
   }
+
+  // Icônes de bureau
+  document.querySelector('[data-apps]').innerHTML = [
+    ['Jellyfin', 'linear-gradient(135deg, #AA5CC3, #00A4DC)'], ['GitHub', '#181717'], ['LinkedIn', '#0A66C2'],
+    ['Instagram', 'linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF)'], ['TikTok', '#000'],
+  ].map(([n, c]) => `<a class="rv-app" href="#composants" style="--c: ${c}"><span class="rv-app-tile"><i class="rv-ico" style="--ico: url('${new URL(`assets/icons/liens/${n.toLowerCase()}.svg`, location.href)}')" aria-hidden="true"></i></span>${n}</a>`).join('');
 
   // Touches : une seule choisie par groupe
   document.querySelectorAll('.keys').forEach(group => group.addEventListener('click', e => {
