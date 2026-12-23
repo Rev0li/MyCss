@@ -1,0 +1,27 @@
+/**
+ * MyCss — rv-themes v1.4.0 : variantes de style, optionnel.
+ * À charger après rv-tokens.css. Une variante = un bloc de valeurs --rv-*, rien d'autre :
+ * aucun composant ni aucune page à retoucher.
+ *
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-themes.css');
+ *   <html data-skin="ambre">
+ *
+ * Ajouter une variante : copier le bloc, changer le nom et les valeurs.
+ *   - light-dark(clair, sombre) : une seule ligne pour les deux thèmes (suit data-theme).
+ *   - Une valeur absente garde celle du style Rev0.
+ *   - --rv-turq et --rv-rose sont les deux couleurs fortes, quelle que soit leur teinte.
+ *   - Les textes colorés (-ink) doivent rester lisibles : contraste ≥ 4,5:1 sur bg et surface.
+ *   - Se pose sur <html>, en mode Rev0 (pas avec data-mode="sobre").
+ */
+
+:root[data-skin="ambre"] {
+  --rv-bg:       light-dark(#F3EFE4, #14131C);
+  --rv-surface:  light-dark(#FFFCF4, #1E1D2A);
+  --rv-panel:    light-dark(#E9E2D0, #1A1924);
+  --rv-turq:     #FFB03A;
+  --rv-turq-ink: light-dark(#8A4B00, #FFC56E);
+  --rv-rose:     #B9C7F2;
+  --rv-rose-ink: light-dark(#44548F, #C9D4F7);
+  --rv-radius-window:  2px;
+  --rv-radius-control: 4px;
+}

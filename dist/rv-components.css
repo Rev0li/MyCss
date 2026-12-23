@@ -1,17 +1,18 @@
 /**
- * MyCss — rv-components v1.3.0 : composants Rev0.
+ * MyCss — rv-components v1.4.0 : composants Rev0.
  * Réglés et validés sur la Home du portfolio (PC, tablette, mobile), puis extraits ici.
  * Uniquement des tokens --rv-* ; uniquement des classes .rv-* (aucun style d'élément nu,
  * voir rv-base.css pour ça).
  *
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.3.0/dist/rv-tokens.css');
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.3.0/dist/rv-components.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-tokens.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.4.0/dist/rv-components.css');
  *
  * Mode sobre (data-mode="sobre") : les composants s'adaptent seuls — pas de police pixel,
  * bouton gel → bouton plein, fenêtres sans ombre dure ni trame (voir la fin du fichier).
  *
  * Sommaire : typo utilitaire · sections · fenêtre rétro · pilules · liens · pastille
- *            · question de bas de section · barre du haut · touches · icône · sticker
+ *            · question de bas de section · barre du haut · sélecteur · menu · champ
+ *            · touches · icône · sticker
  *            · mouvement réduit · petits écrans · sobre
  */
 
@@ -131,19 +132,20 @@
 .rv-pill.solid { background: var(--rv-ink); color: var(--rv-bg); }
 .rv-pill.solid:hover { background: var(--rv-turq); border-color: var(--rv-turq); color: var(--rv-on-accent); }
 .rv-pill.gel {
-  --gel-top: #9FF3EC;
+  /* dégradés tirés de --rv-turq : le bouton suit la couleur du thème */
+  --gel-top: color-mix(in srgb, var(--rv-turq) 38%, white);
   color: var(--rv-on-accent);
   background: linear-gradient(to bottom, var(--gel-top), var(--rv-turq));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), var(--rv-shadow-gel);
 }
 /* survol : plus clair, l'ombre s'allonge ; pressé : il s'enfonce dans son ombre */
 .rv-pill.gel:hover {
-  background: linear-gradient(to bottom, #B8F7F1, #00DCCD);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--rv-turq) 28%, white), color-mix(in srgb, var(--rv-turq) 92%, white));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 3px 3px 0 var(--rv-hard);
 }
 .rv-pill.gel:active {
   transform: translate(2px, 2px);
-  background: linear-gradient(to bottom, var(--rv-turq), #7EEDE4);
+  background: linear-gradient(to bottom, var(--rv-turq), color-mix(in srgb, var(--rv-turq) 50%, white));
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, .18);
   color: var(--rv-on-accent);
 }
@@ -215,6 +217,8 @@
   border: var(--rv-line-w) solid var(--rv-ink);
   background: color-mix(in oklab, var(--rv-turq) 22%, var(--rv-bg));
 }
+/* Avatar cliquable (ouvre le menu du compte) ; lettre au centre s'il n'y a pas d'image */
+button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--rv-ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .rv-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rv-avatar:hover { box-shadow: 0 0 0 3px color-mix(in oklab, var(--rv-turq) 40%, transparent); }
 .rv-nav-link {
@@ -232,6 +236,61 @@
 }
 .rv-nav-cta:hover { background: var(--rv-turq); color: var(--rv-on-accent); }
 .rv-nav-cta:active { background: var(--rv-turq); color: var(--rv-on-accent); transform: translateY(1px); }
+
+/* Nom du site à gauche, outils (thème, compte) à droite : la barre commune des applis, voir la vitrine */
+.rv-brand { font-size: 18px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+.rv-nav-end { position: relative; margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+/* ── Sélecteur : un choix parmi deux ou trois ──
+   Liens (aria-current="page") ou boutons (aria-pressed / aria-selected). */
+.rv-seg {
+  display: inline-flex; padding: 3px;
+  border: var(--rv-line-w) solid var(--rv-ink); border-radius: var(--rv-radius-control);
+  background: var(--rv-surface); box-shadow: 2px 2px 0 var(--rv-hard);
+}
+.rv-seg > * {
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--rv-control-h); padding: 0 20px;
+  border: 0; border-radius: var(--rv-radius-control);
+  background: transparent; color: var(--rv-ink);
+  font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap;
+  text-decoration: none; cursor: pointer;
+}
+.rv-seg > :hover { background: color-mix(in oklab, var(--rv-turq) 18%, transparent); }
+.rv-seg > :is([aria-current='page'], [aria-pressed='true'], [aria-selected='true']) { background: var(--rv-ink); color: var(--rv-bg); }
+.rv-nav .rv-seg > * { min-height: 32px; padding: 0 16px; font-size: 14px; }
+
+/* ── Menu déroulant ── posé dans un parent en position: relative (.rv-nav-end) ; liens ou boutons.
+   La page l'ouvre et le ferme avec l'attribut hidden. */
+.rv-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 6;
+  min-width: 210px; overflow: hidden;
+  border: var(--rv-line-w) solid var(--rv-ink); border-radius: var(--rv-radius-window);
+  background: var(--rv-surface); box-shadow: var(--rv-shadow-hard);
+}
+.rv-menu[hidden] { display: none; }
+.rv-menu > :is(a, button) {
+  box-sizing: border-box;
+  display: flex; align-items: center; width: 100%; min-height: var(--rv-control-h); padding: 0 16px;
+  border: 0; background: transparent; color: var(--rv-ink);
+  font: inherit; font-size: 15px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer;
+}
+.rv-menu > :is(a, button):hover { background: color-mix(in oklab, var(--rv-turq) 18%, transparent); }
+.rv-menu > :is(a, button):focus-visible { outline-offset: -3px; }
+.rv-menu > .danger { color: var(--rv-danger-ink); }
+
+/* ── Champ de saisie : <input>, <select>, <textarea> ── 16 px : pas de zoom automatique sur iPhone */
+.rv-field {
+  box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 16px;
+  border: var(--rv-line-w) solid var(--rv-ink); border-radius: var(--rv-radius-md);
+  background: var(--rv-bg); color: var(--rv-ink);
+  font: inherit; font-size: 16px;
+}
+textarea.rv-field { min-height: 96px; padding: 12px 16px; resize: vertical; }
+.rv-field::placeholder { color: var(--rv-muted); opacity: 1; }
+.rv-field[aria-invalid='true'] { border-color: var(--rv-danger-ink); }
+.rv-field:disabled { opacity: .6; cursor: not-allowed; }
 
 /* ── Touche rétro : relief (bord foncé + ombre nette) = ça se touche ; enfoncée quand choisie ── */
 .rv-key {
@@ -284,6 +343,10 @@
 @media (max-width: 760px) {
   .rv-nav { gap: 6px; padding: 0 12px 0 var(--rv-gutter); }
   .rv-nav-link { min-height: 44px; }
+  .rv-nav:has(.rv-seg) .rv-brand { display: none; } /* la place va au sélecteur */
+  .rv-nav:has(.rv-seg) { padding: 0 12px; }
+  .rv-nav .rv-seg > * { min-height: 40px; padding: 0 11px; }
+  .rv-nav-end { gap: 0; }
   .rv-next { margin-top: 8px; padding: 12px 16px; gap: 8px; }
   .rv-next-q { font-size: 21px; }
   .rv-bob { font-size: 20px; }
@@ -315,6 +378,8 @@
 [data-mode="sobre"] .rv-pill.gel:active { transform: translateY(1px); }
 [data-mode="sobre"] .rv-pill:disabled, [data-mode="sobre"] .rv-pill.gel:disabled { background: var(--rv-panel); color: var(--rv-muted); border-color: var(--rv-line); }
 [data-mode="sobre"] .rv-avatar { border-color: var(--rv-line-strong); }
+[data-mode="sobre"] :is(.rv-seg, .rv-field:not([aria-invalid='true'])) { border-color: var(--rv-line-strong); box-shadow: none; }
+[data-mode="sobre"] .rv-menu { border-color: var(--rv-line-strong); box-shadow: 0 8px 24px -12px var(--rv-line-strong); }
 [data-mode="sobre"] .rv-key { border-color: var(--rv-line-strong); box-shadow: 0 1px 0 var(--rv-line-strong); }
 [data-mode="sobre"] .rv-key:is(:active, [aria-pressed='true'], [aria-selected='true']) {
   transform: none; box-shadow: none; background: var(--rv-turq-soft); border-color: var(--rv-turq);
