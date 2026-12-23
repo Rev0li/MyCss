@@ -5,13 +5,13 @@ Design system de l'univers Rev0 : tokens (palette, typographie, formes, mouvemen
 ## Utilisation
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-tokens.css');
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-components.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-tokens.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-components.css');
 /* Optionnel : base de page (body, liens, focus), si la page n'a pas déjà la sienne */
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-base.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-base.css');
 ```
 
-Toujours pointer sur un **tag** (`@v1.7.0`), jamais sur `@main`.
+Toujours pointer sur un **tag** (`@v1.8.0`), jamais sur `@main`.
 
 Polices (Google Fonts ou Fontsource) : Schibsted Grotesk, Pixelify Sans, JetBrains Mono — lien complet en tête de `dist/rv-tokens.css`.
 
@@ -72,11 +72,13 @@ Pour que ça marche partout, une application n'écrit que du **placement** : ses
 | `.rv-seg` | Sélecteur à deux ou trois choix (`aria-current="page"`, `aria-pressed`, `aria-selected`) | bord fin, sans ombre |
 | `.rv-menu` | Menu déroulant, dans un parent `position: relative` ; `.danger` pour une action risquée | bord fin, ombre douce |
 | `.rv-footer` | Pied de page : `<footer class="rv-footer"><a href="…">GitHub</a>…</footer>` | — |
+| `.rv-dialog` + `-body` `-head` | Fenêtre par-dessus la page : `<dialog class="rv-win rv-dialog">`, ouverte avec `showModal()` | comme `.rv-win` |
+| `.rv-swatch` + `.none` | Pastille de couleur à choisir (`--c`, `aria-pressed`) ; `.none` = gomme | identique |
 | `.rv-app` `.rv-app-tile` | Icône de bureau : tuile colorée (`--c`) et son titre, pour des liens vers d'autres sites. Icônes dans `assets/icons/liens` | droite, sans ombre |
 | `.rv-field` | Champ de saisie, liste, zone de texte ; `aria-invalid="true"` = erreur | bord fin |
 | `.rv-msg` `.ok` `.error` `.warning` | Résultat d'une action | — |
 | `.rv-key` `.rv-hint` | Touche en relief (`aria-pressed` / `aria-selected` = enfoncée), consigne « touchez » | relief remplacé par un fond turquoise doux |
-| `.rv-ico` | Icône de `assets/icons`, couleur du texte : `<i class="rv-ico" style="--ico: url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/assets/icons/tools/docker.svg')"></i>`. **Adresse absolue obligatoire.** Taille : `--rv-ico-size` | — |
+| `.rv-ico` | Icône de `assets/icons`, couleur du texte : `<i class="rv-ico" style="--ico: url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/assets/icons/tools/docker.svg')"></i>`. **Adresse absolue obligatoire.** Taille : `--rv-ico-size` | — |
 | `.rv-sticker` | Sticker penché qui se redresse au survol (`<img>` ou `<svg>`), `--r` = angle ; 3 max par site | masqué |
 
 Petits écrans (≤ 760 px) : cibles de 44 px dans la barre, pas de déplacement des fenêtres au doigt. Les réglages de mise en page propres à une page (gouttières et tailles de titre en mobile, sections plein écran, stickers) restent dans la page.
@@ -94,6 +96,7 @@ Petits écrans (≤ 760 px) : cibles de 44 px dans la barre, pas de déplacement
 
 ## Versions
 
+- **v1.8.0** — fenêtre `.rv-dialog`, pastille de couleur `.rv-swatch`, séparateur `<hr>` dans `.rv-menu`.
 - **v1.7.0** — icônes de bureau `.rv-app`, icônes de liens (GitHub, LinkedIn, Instagram, TikTok, Jellyfin).
 - **v1.6.0** — pied de page `.rv-footer`.
 - **v1.5.0** — boutons `.sm`, `.block`, `.danger`, message `.rv-msg`, page courante de `.rv-nav-link` (remontés de SongSurf et rev0auth).

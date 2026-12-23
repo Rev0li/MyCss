@@ -107,7 +107,7 @@
 
 <main id="top">
   <section class="rv-sec hero">
-    <span class="rv-label rv-muted"><span class="rv-dot"></span>&nbsp; v1.7.0 · tokens, composants, icônes</span>
+    <span class="rv-label rv-muted"><span class="rv-dot"></span>&nbsp; v1.8.0 · tokens, composants, icônes</span>
     <h1>MyCss</h1>
     <p>Les tokens et les composants de l'univers Rev0, en CSS pur. Réglés sur la Home du portfolio, puis extraits ici. Changez le thème et le mode en haut à droite.</p>
     <div class="row">
@@ -159,7 +159,7 @@
     <h2 class="rv-h2">Composants</h2>
     <div>
       <p class="rv-label rv-muted card-title">Barre commune des applications · .rv-nav .rv-brand .rv-seg .rv-nav-end .rv-menu</p>
-      <div class="bar-demo" style="min-height: 230px">
+      <div class="bar-demo" style="min-height: 330px">
         <!-- Modèle à reprendre tel quel dans chaque application -->
         <header class="rv-nav">
           <a class="rv-brand" href="#composants">rev0li</a>
@@ -171,12 +171,35 @@
             <button class="rv-icon-btn" type="button" aria-label="Changer de thème"><i class="rv-ico" data-moon aria-hidden="true"></i></button>
             <button class="rv-avatar" type="button" aria-label="Mon compte" aria-expanded="true" data-menu>R</button>
             <div class="rv-menu">
-              <a href="#composants">Mon compte</a>
+              <button type="button">Mot de passe</button>
+              <button type="button">Avatar</button>
               <a href="#composants">Console</a>
-              <button class="danger" type="button">Déconnexion</button>
+              <button type="button">Déconnexion</button>
+              <hr>
+              <button class="danger" type="button">Supprimer le compte</button>
             </div>
           </div>
         </header>
+      </div>
+    </div>
+    <div>
+      <p class="rv-label rv-muted card-title">.rv-win .rv-dialog</p>
+      <button class="rv-pill" type="button" onclick="this.nextElementSibling.showModal()">Ouvrir une fenêtre</button>
+      <dialog class="rv-win rv-dialog" aria-label="Exemple">
+        <div class="rv-win-bar" aria-hidden="true"><span class="rv-gels"><i class="rv-gel"></i><i class="rv-gel rose"></i><i class="rv-gel ocre"></i></span><span class="rv-win-title"><span>exemple</span></span></div>
+        <div class="rv-dialog-body">
+          <div class="rv-dialog-head"><h3>Une fenêtre</h3><button class="rv-icon-btn" type="button" aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button></div>
+          <p>Échap la ferme aussi.</p>
+        </div>
+      </dialog>
+    </div>
+    <div>
+      <p class="rv-label rv-muted card-title">.rv-swatch</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <button class="rv-swatch" type="button" aria-label="Turquoise" aria-pressed="true"></button>
+        <button class="rv-swatch" type="button" aria-label="Rose" style="--c: var(--rv-rose)"></button>
+        <button class="rv-swatch" type="button" aria-label="Ocre" style="--c: var(--rv-ocre)"></button>
+        <button class="rv-swatch none" type="button" aria-label="Gomme"></button>
       </div>
     </div>
     <div>
@@ -306,10 +329,10 @@
   <section class="rv-sec" id="utiliser">
     <h2 class="rv-h2">L'utiliser</h2>
     <pre>/* Toujours un tag, jamais @main */
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-tokens.css');
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-components.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-tokens.css');
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-components.css');
 /* Optionnel, si la page n'a pas déjà sa base (body, liens, focus) */
-@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-base.css');</pre>
+@import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-base.css');</pre>
   </section>
 </main>
 

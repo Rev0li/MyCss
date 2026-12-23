@@ -1,11 +1,11 @@
 /**
- * MyCss — rv-components v1.7.0 : composants Rev0.
+ * MyCss — rv-components v1.8.0 : composants Rev0.
  * Réglés et validés sur la Home du portfolio (PC, tablette, mobile), puis extraits ici.
  * Uniquement des tokens --rv-* ; uniquement des classes .rv-* (aucun style d'élément nu,
  * voir rv-base.css pour ça).
  *
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-tokens.css');
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.7.0/dist/rv-components.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-tokens.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-components.css');
  *
  * Mode sobre (data-mode="sobre") : les composants s'adaptent seuls — pas de police pixel,
  * bouton gel → bouton plein, fenêtres sans ombre dure ni trame (voir la fin du fichier).
@@ -312,6 +312,24 @@ button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--
   background: var(--rv-surface); box-shadow: var(--rv-shadow-hard);
 }
 .rv-menu[hidden] { display: none; }
+.rv-menu hr { margin: 0; border: 0; border-top: var(--rv-line-w) solid var(--rv-line); }
+
+/* ── Fenêtre par-dessus la page ── <dialog class="rv-win rv-dialog">, ouverte avec showModal() :
+   Échap et le retour du focus sont gérés par le navigateur.
+   Dedans : .rv-win-bar (décor), puis .rv-dialog-body ; .rv-dialog-head = titre et bouton fermer. */
+.rv-dialog {
+  width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0;
+  position: fixed; overflow: auto; color: var(--rv-ink);
+}
+.rv-dialog::backdrop { background: rgba(28, 26, 27, .5); }
+.rv-dialog-body { display: grid; gap: 16px; padding: 20px 24px 24px; }
+.rv-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rv-dialog-head :is(h2, h3) { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.rv-dialog-head .rv-icon-btn { margin-right: -10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .rv-dialog[open] { animation: rv-pop var(--rv-dur) var(--rv-ease); }
+  @keyframes rv-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+}
 .rv-menu > :is(a, button) {
   box-sizing: border-box;
   display: flex; align-items: center; width: 100%; min-height: var(--rv-control-h); padding: 0 16px;
@@ -321,6 +339,18 @@ button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--
 .rv-menu > :is(a, button):hover { background: color-mix(in oklab, var(--rv-turq) 18%, transparent); }
 .rv-menu > :is(a, button):focus-visible { outline-offset: -3px; }
 .rv-menu > .danger { color: var(--rv-danger-ink); }
+
+/* ── Pastille de couleur ── <button class="rv-swatch" style="--c: #…" aria-pressed="true" aria-label="Rouge">
+   .none = pas de couleur (gomme) */
+.rv-swatch {
+  flex: none; width: 36px; height: 36px; padding: 0;
+  border: var(--rv-line-w) solid var(--rv-ink); border-radius: var(--rv-radius-sm);
+  background: var(--c, var(--rv-turq)); cursor: pointer;
+  transition: transform var(--rv-dur) var(--rv-ease);
+}
+.rv-swatch:hover { transform: translateY(-2px); }
+.rv-swatch[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--rv-surface), 0 0 0 6px var(--rv-ink); }
+.rv-swatch.none { background: linear-gradient(to top right, transparent 47%, var(--rv-danger) 47% 53%, transparent 53%) var(--rv-surface); }
 
 /* ── Champ de saisie : <input>, <select>, <textarea> ── 16 px : pas de zoom automatique sur iPhone */
 .rv-field {
@@ -386,7 +416,7 @@ textarea.rv-field { min-height: 96px; padding: 12px 16px; resize: vertical; }
 
 /* ── Mouvement réduit ── */
 @media (prefers-reduced-motion: reduce) {
-  .rv-win, .rv-win-lifted, .rv-win-tip, .rv-key, .rv-sticker, .rv-app-tile { transition: none; }
+  .rv-win, .rv-win-lifted, .rv-win-tip, .rv-key, .rv-sticker, .rv-app-tile, .rv-swatch { transition: none; }
   .rv-dot, .rv-bob { animation: none; }
   .rv-pill:hover { transform: none; }
 }
@@ -396,6 +426,7 @@ textarea.rv-field { min-height: 96px; padding: 12px 16px; resize: vertical; }
   .rv-nav { gap: 6px; padding: 0 12px 0 var(--rv-gutter); }
   .rv-nav-link { min-height: 44px; }
   .rv-pill.sm { min-height: 44px; }
+  .rv-swatch { width: 44px; height: 44px; }
   .rv-footer:has(.rv-app) { gap: 12px; padding-inline: 12px; }
   .rv-footer .rv-app { width: 96px; }
   .rv-nav:has(.rv-seg) .rv-brand { display: none; } /* la place va au sélecteur */
