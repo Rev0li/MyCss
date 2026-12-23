@@ -1,11 +1,11 @@
 /**
- * MyCss — rv-components v1.8.0 : composants Rev0.
+ * MyCss — rv-components v1.9.0 : composants Rev0.
  * Réglés et validés sur la Home du portfolio (PC, tablette, mobile), puis extraits ici.
  * Uniquement des tokens --rv-* ; uniquement des classes .rv-* (aucun style d'élément nu,
  * voir rv-base.css pour ça).
  *
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-tokens.css');
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-components.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.9.0/dist/rv-tokens.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.9.0/dist/rv-components.css');
  *
  * Mode sobre (data-mode="sobre") : les composants s'adaptent seuls — pas de police pixel,
  * bouton gel → bouton plein, fenêtres sans ombre dure ni trame (voir la fin du fichier).
@@ -339,6 +339,13 @@ button.rv-avatar { display: grid; place-items: center; padding: 0; color: var(--
 .rv-menu > :is(a, button):hover { background: color-mix(in oklab, var(--rv-turq) 18%, transparent); }
 .rv-menu > :is(a, button):focus-visible { outline-offset: -3px; }
 .rv-menu > .danger { color: var(--rv-danger-ink); }
+
+/* ── Liste simple ── <ul class="rv-list"><li><span>Texte</span><button …></li>…</ul>
+   Le premier élément prend la place, le reste (état, bouton) se range à droite. */
+.rv-list { list-style: none; margin: 0; padding: 0; }
+.rv-list > li { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.rv-list > li + li { border-top: var(--rv-line-w) solid var(--rv-line); }
+.rv-list > li > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 
 /* ── Pastille de couleur ── <button class="rv-swatch" style="--c: #…" aria-pressed="true" aria-label="Rouge">
    .none = pas de couleur (gomme) */

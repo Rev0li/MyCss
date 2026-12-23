@@ -1,9 +1,9 @@
 /**
- * MyCss — rv-themes v1.8.0 : variantes de style, optionnel.
+ * MyCss — rv-themes v1.9.0 : variantes de style, optionnel.
  * À charger après rv-tokens.css. Une variante = un bloc de valeurs --rv-*, rien d'autre :
  * aucun composant ni aucune page à retoucher.
  *
- *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.8.0/dist/rv-themes.css');
+ *   @import url('https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.9.0/dist/rv-themes.css');
  *   <html data-skin="ambre">
  *
  * Ajouter une variante : copier le bloc, changer le nom et les valeurs.
